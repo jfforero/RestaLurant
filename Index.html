@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RestaLurant · Sistema para restaurantes y bares</title>
+<meta name="description" content="Pedidos, sala, pagos, carta con QR, pantallas de cocina y reportes en un solo sistema. De Ludique Comunicaciones Chile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1a1f;--soft:#f5f2ee;--line:#e6e1da;--mute:#645f58;--brand:#b8381c;--brand2:#8a2511;--hf:'Bricolage Grotesque',system-ui,sans-serif;--bf:Inter,system-ui,sans-serif;--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 1.05rem/1.6 var(--bf);color:var(--ink);background:#fff}
+a{color:inherit}h1,h2,h3{font-family:var(--hf);line-height:1.08;margin:0}
+:focus-visible{outline:3px solid #2b63c9;outline-offset:2px}
+.nav{position:sticky;top:.8rem;z-index:5;display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:.8rem auto 0;padding:.5rem .6rem .5rem 1.3rem;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px}
+.logo{font:500 1.3rem var(--hf);text-decoration:none}.logo b{font-weight:800;color:var(--brand)}
+.nav nav{display:flex;gap:1.3rem;align-items:center}.nav nav a:not(.btn){text-decoration:none;font-weight:500}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--brand);color:#fff;font:600 1rem var(--bf);padding:.9rem 1.6rem;border-radius:99px;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--brand2)}.btn.sm{padding:.55rem 1.1rem;font-size:.9rem}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.ghost.light{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.btn.ghost.light:hover{background:#fff;color:var(--ink)}
+.hero{text-align:center;padding:clamp(3rem,8vw,6rem) clamp(1rem,5vw,4rem) 0;background:radial-gradient(ellipse 70% 50% at 50% 0,#fbe3dc,transparent)}
+.hero h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:800;letter-spacing:-.035em;max-width:16ch;margin:0 auto}
+.hero p{font-size:1.2rem;color:var(--mute);max-width:52ch;margin:1.2rem auto 1.8rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.shot{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--soft);cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.hero-shot{max-width:980px;margin:clamp(2rem,5vw,3.5rem) auto 0;border-bottom:0;border-radius:var(--r) var(--r) 0 0;box-shadow:0 -10px 60px -20px rgba(184,56,27,.35);animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:2.5rem clamp(1rem,5vw,4rem);text-align:center;color:var(--mute);background:var(--soft)}
+.stats b{display:block;font:800 2rem var(--hf);color:var(--ink)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:clamp(2rem,5vw,4rem) clamp(1rem,5vw,4rem) 0}
+.photos figure{margin:0}.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.sec{padding:clamp(3.5rem,8vw,6.5rem) clamp(1rem,5vw,4rem)}.soft{background:var(--soft)}
+.sec>h2{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:800;letter-spacing:-.025em;margin-bottom:2rem;max-width:20ch}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.c{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;padding:1.4rem;background:var(--soft);border-radius:var(--r)}
+.c.w2{grid-column:span 2}.c h3{font-size:1.4rem;margin-bottom:.3rem}.c p{margin:0;color:var(--mute);font-size:.98rem}
+.c .shot{border-radius:12px;background:#fff}
+.why{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;padding:0;margin:0}
+.why li{padding:1.2rem;background:#fff;border-radius:16px;color:var(--mute)}.why b{display:block;color:var(--ink);font-size:1.1rem}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:1.8rem;border:1px solid var(--line);border-radius:var(--r)}
+.plan.pop{border:2px solid var(--brand)}.tag{position:absolute;top:-.8rem;left:1.5rem;background:var(--brand);color:#fff;font-size:.8rem;font-weight:600;padding:.15rem .8rem;border-radius:99px}
+.plan h3{font-size:1.4rem}.pr{font:800 2rem var(--hf);margin:.5rem 0}
+.plan ul{padding-left:1.1rem;color:var(--mute);margin:0 0 1.5rem;flex:1}.plan .btn{text-align:center}
+.story{text-align:center}.story h2{margin-inline:auto}.story p{max-width:60ch;margin:0 auto;color:var(--mute);font-size:1.15rem}
+.dark{background:var(--ink);color:#f3f1ec}.center{text-align:center}.center>h2{margin-inline:auto}
+.lead{color:#b9b4ab;margin:-1rem 0 2rem}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:1.4rem clamp(1rem,5vw,4rem);font-size:.9rem;color:var(--mute)}
+.lb{position:fixed;inset:0;z-index:10;background:rgba(10,9,12,.88);display:grid;place-items:center;padding:1rem;cursor:zoom-out}
+.lb[hidden]{display:none}.lb img{max-width:96vw;max-height:92vh;border-radius:12px}
+@media(max-width:860px){.bento,.photos{grid-template-columns:1fr}.c.w2{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.nav nav a:not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+.ph{display:grid;place-items:center;aspect-ratio:4/3;background:#d8d5d0;color:#8a857e;border-radius:var(--r);font-size:.9rem;text-align:center;padding:1rem;background-image:linear-gradient(135deg,transparent 48%,#c9c5bf 49% 51%,transparent 52%)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:transparent;font:600 .8rem var(--bf);padding:.4rem .7rem;cursor:pointer;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bento{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.c{justify-content:flex-start;gap:1.1rem;padding:1.6rem}.c.w2{grid-column:auto}
+.ico{display:block;line-height:0}.ico svg{display:block;width:48px;height:48px}
+</style>
+</head>
+<body>
+<header class="nav"><a class="logo" href="#top">Resta<b>Lurant</b></a>
+  <nav aria-label="Principal"><a href="#funciones" data-i="n1">Funciones</a><a href="#planes" data-i="n2">Planes</a>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
+  <a class="btn sm" href="#contacto" data-i="n3">Pedir demo</a></nav></header>
+<main id="top">
+<section class="hero">
+  <h1 data-i="h1">Tu restaurante, tu carta y tus datos en un solo sistema.</h1>
+  <p data-i="hp">Sala, pedidos, pagos, cocina y reportes conectados en tiempo real. Tus clientes piden con un QR en la mesa.</p>
+  <div class="cta"><a class="btn" href="#contacto" data-i="b1">Agenda una demo</a><a class="btn ghost" href="#planes" data-i="b2">Ver planes</a></div>
+  <figure class="shot hero-shot"><img src="medias/img/LuRes0.webp" data-i="ha" alt="Vista de sala de RestaLurant" width="940" height="445"></figure>
+</section>
+
+<section class="stats"><div data-i="s1"><b>14</b>módulos integrados</div><div data-i="s2"><b>1 QR</b>por cada mesa</div><div data-i="s3"><b>CSV</b>exporta tus datos</div><div data-i="s4"><b>En vivo</b>sala, cocina y barra</div></section>
+
+<section class="photos" aria-label="Fotos">
+  <figure class="shot">
+    <img src="medias/img/LuRes1.webp" data-i="p1" alt="Foto: salón del restaurante" width="600" height="450">
+  </figure>
+  <figure class="shot">
+    <img src="medias/img/LuRes2.webp" data-i="p2" alt="Foto: cliente escaneando el QR" width="600" height="450">
+  </figure>
+  <figure class="shot">
+    <img src="medias/img/LuRes3.webp" data-i="p3" alt="Foto: cocina con pantalla de comandas" width="600" height="450">
+  </figure>
+</section>
+
+<section id="funciones" class="sec">
+  <h2 data-i="fh">Todo lo que tu local necesita</h2>
+  <div class="bento">
+    <article class="c"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#b8381c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="14" height="14" rx="2"/><path d="M10 5v3M16 5v3M10 22v3M16 22v3"/><rect x="28" y="8" width="14" height="14" rx="2"/><path d="M32 5v3M38 5v3M32 22v3M38 22v3"/><circle cx="13" cy="37" r="6"/><path d="M13 28v3M13 43v3M4 37h3M19 37h3"/><rect x="30" y="30" width="12" height="14" rx="6"/></svg></span><div data-i="f1"><h3>Vista de sala</h3><p>Cada mesa con su estado: por confirmar, en preparación, con retraso u ocupada.</p></div></article>
+    <article class="c"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#b8381c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="32" height="22" rx="3"/><path d="M4 20h32M10 28h8"/><circle cx="37" cy="35" r="8"/><path d="M33 35l3 3 5-6"/></svg></span><div data-i="f2"><h3>Pagos</h3><p>Medios, vales, créditos y devoluciones.</p></div></article>
+    <article class="c"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#b8381c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h26a4 4 0 0 1 4 4v32H12a4 4 0 0 1-4-4z"/><path d="M14 14h18M14 21h18M14 28h10"/><circle cx="35" cy="36" r="7"/><path d="M32 36l2 2 4-4"/></svg></span><div data-i="f3"><h3>Carta</h3><p>Ordena, marca agotados y publica.</p></div></article>
+    <article class="c"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#b8381c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="14" height="14" rx="2"/><rect x="28" y="6" width="14" height="14" rx="2"/><rect x="6" y="28" width="14" height="14" rx="2"/><path d="M11 11h4v4h-4zM33 11h4v4h-4zM11 33h4v4h-4zM28 28h6v6M42 28v2M28 42h6M38 34v8h4M42 38v4"/></svg></span><div data-i="f4"><h3>Mesas y QR</h3><p>Un código por mesa, listo para imprimir.</p></div></article>
+    <article class="c"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#b8381c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="38" height="34" rx="3"/><path d="M5 15h38M12 35v-6M20 35v-11M28 35v-8M36 35v-14"/></svg></span><div data-i="f5"><h3>Reportes</h3><p>Ventas, propinas, ticket promedio y devoluciones por período. Exporta pedidos, pagos y movimientos a CSV.</p></div></article>
+    <article class="c"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#b8381c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6C13 6 5 14 5 24s8 18 19 18c3 0 4-2 3-4.5-1-2.5.8-4.5 3.5-4.5H35c4 0 8-3 8-8C43 14 35 6 24 6z"/><circle cx="14" cy="22" r="2"/><circle cx="20" cy="14" r="2"/><circle cx="30" cy="14" r="2"/></svg></span><div data-i="f6"><h3>Diseño de la carta</h3><p>Tus colores y tipografías, con vista previa.</p></div></article>
+    <article class="c"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#b8381c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="38" height="38" rx="2"/><path d="M5 24h20V5M25 24v19M25 33h18"/><circle cx="35" cy="14" r="4"/></svg></span><div data-i="f7"><h3>Plano del local</h3><p>Dibuja áreas y mesas.</p></div></article>
+  </div>
+</section>
+
+<section id="planes" class="sec">
+  <h2 data-i="ph">Planes</h2>
+  <div class="plans">
+    <div class="plan"><h3 data-i="a1">Esencial</h3><p class="pr" data-i="pr">Cotizar</p><ul data-i="al1"><li>Vista de sala y pedidos</li><li>Pagos</li><li>Carta con QR por mesa</li></ul><a class="btn ghost" href="#contacto" data-i="pb">Consultar</a></div>
+    <div class="plan pop"><span class="tag" data-i="tg">Más elegido</span><h3 data-i="a2">Completo</h3><p class="pr" data-i="pr">Cotizar</p><ul data-i="al2"><li>Todo lo de Esencial</li><li>Pantallas de cocina y barra</li><li>Impresoras y estaciones</li><li>Reportes y exportación CSV</li></ul><a class="btn" href="#contacto" data-i="pb">Consultar</a></div>
+    <div class="plan"><h3 data-i="a3">Multi-local</h3><p class="pr" data-i="pr2">A medida</p><ul data-i="al3"><li>Todo lo de Completo</li><li>Equipo y permisos</li><li>Clientes y registro de actividad</li></ul><a class="btn ghost" href="#contacto" data-i="pb3">Hablar con ventas</a></div>
+  </div>
+</section>
+
+<section class="sec soft story">
+  <h2 data-i="sh">Por qué existe RestaLurant</h2>
+  <p data-i="sp">RestaLurant nace en Ludique Comunicaciones Chile para que restaurantes y bares operen con un sistema simple: un solo lugar para la sala, la carta, los pagos y los datos.</p>
+</section>
+
+<section id="contacto" class="sec dark center">
+  <h2 data-i="ch">Veamos RestaLurant con tu carta y tu plano</h2>
+  <p class="lead" data-i="cl">Escríbenos y agendamos una demo.</p>
+  <div class="cta"><a class="btn" id="wa" href="https://wa.me/56900000000" target="_blank" rel="noopener" data-i="cw">Hablar por WhatsApp</a><a class="btn ghost light" id="ml" href="mailto:contacto@ludique.cl" data-i="cm">Escribir por correo</a></div>
+</section>
+</main>
+<footer><span data-i="ft">RestaLurant · un producto de <a href="https://www.ludique.cl">Ludique Comunicaciones Chile</a></span><span>© <span id="yr"></span> Ludique</span></footer>
+<div class="lb" id="lb" hidden><img alt=""></div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#yr').textContent=new Date().getFullYear();
+const EN={
+title:'RestaLurant · Management system for restaurants and bars',
+desc:'Orders, floor view, payments, QR menu, kitchen screens and reports in one system. By Ludique Comunicaciones Chile.',
+n1:'Features',n2:'Plans',n3:'Book a demo',
+h1:'Your restaurant, your menu and your data in one system.',
+hp:'Floor, orders, payments, kitchen and reports connected in real time. Your guests order with a QR code at the table.',
+b1:'Book a demo',b2:'See plans',ha:'RestaLurant floor view',
+s1:'<b>14</b>integrated modules',s2:'<b>1 QR</b>per table',s3:'<b>CSV</b>export your data',s4:'<b>Live</b>floor, kitchen and bar',
+p1:'Photo: restaurant dining room',p2:'Photo: guest scanning the QR code',p3:'Photo: kitchen with order screen',
+fh:'Everything your venue needs',
+f1:'<h3>Floor view</h3><p>Every table with its status: to confirm, in preparation, delayed or occupied.</p>',
+f2:'<h3>Payments</h3><p>Payment methods, vouchers, credits and refunds.</p>',
+f3:'<h3>Menu</h3><p>Sort items, mark sold-out products and publish.</p>',
+f4:'<h3>Tables and QR</h3><p>One code per table, ready to print.</p>',
+f5:'<h3>Reports</h3><p>Sales, tips, average order and refunds by period. Export orders, payments and movements to CSV.</p>',
+f6:'<h3>Menu design</h3><p>Your colors and fonts, with live preview.</p>',
+f7:'<h3>Floor plan</h3><p>Draw areas and tables.</p>',
+f8:'<h3>Devices</h3><p>Linked kitchen, bar and printers.</p>',
+wh:'Why RestaLurant',
+w1:'<b>Real time</b>Floor, kitchen and till up to date.',w2:'<b>Paperless</b>Orders on screen or printer.',w3:'<b>Your brand on the menu</b>Colors, fonts and layout.',
+w4:'<b>Team and permissions</b>Everyone sees what they need.',w5:'<b>Your data</b>Export whenever you want.',w6:'<b>Multiple areas</b>Dining room, terrace and more.',
+w7:'<b>Customers</b>A record of who visits you.',w8:'<b>Activity log</b>Know who did what.',w9:'<b>Multilingual menu</b>For tourists and locals.',
+ph:'Plans',a1:'Essential',a2:'Complete',a3:'Multi-venue',pr:'Get a quote',pr2:'Custom',tg:'Most popular',pb:'Ask us',pb3:'Talk to sales',
+al1:'<li>Floor view and orders</li><li>Payments</li><li>Menu with QR per table</li>',
+al2:'<li>Everything in Essential</li><li>Kitchen and bar screens</li><li>Printers and stations</li><li>Reports and CSV export</li>',
+al3:'<li>Everything in Complete</li><li>Team and permissions</li><li>Customers and activity log</li>',
+sh:'Why RestaLurant exists',
+sp:'RestaLurant was born at Ludique Comunicaciones Chile so restaurants and bars can run on one simple system: a single place for the floor, the menu, payments and data.',
+ch:"Let's see RestaLurant with your menu and floor plan",cl:'Write to us and we will schedule a demo.',cw:'Chat on WhatsApp',cm:'Send an email',
+ft:'RestaLurant · a product by <a href="https://www.ludique.cl">Ludique Comunicaciones Chile</a>'};
+const ES={};
+$$('[data-i]').forEach(e=>{const k=e.dataset.i;if(!(k in ES))ES[k]=e.tagName==='IMG'?e.alt:e.innerHTML});
+ES.title=document.title;ES.desc=$('meta[name=description]').content;
+const WA={es:'Hola, quiero una demo de RestaLurant',en:'Hi, I would like a RestaLurant demo'},MS={es:'Demo RestaLurant',en:'RestaLurant demo'};
+function setLang(l){
+  const D=l==='en'?EN:ES;
+  $$('[data-i]').forEach(e=>{const v=D[e.dataset.i];if(v===undefined)return;e.tagName==='IMG'?e.alt=v:e.innerHTML=v});
+  $$('.ph').forEach(p=>p.setAttribute('aria-label',p.textContent));
+  document.documentElement.lang=l;document.title=D.title;$('meta[name=description]').content=D.desc;
+  $('#wa').href='https://wa.me/56900000000?text='+encodeURIComponent(WA[l]);
+  $('#ml').href='mailto:contacto@ludique.cl?subject='+encodeURIComponent(MS[l]);
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('rl-lang',l)}catch(e){}
+}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let l0='es';try{l0=localStorage.getItem('rl-lang')||(/^en/i.test(navigator.language)?'en':'es')}catch(e){}
+setLang(l0);
+const lb=$('#lb'),im=lb.querySelector('img');
+$$('.shot img').forEach(i=>i.parentElement.onclick=()=>{im.src=i.src;im.alt=i.alt;lb.hidden=false});
+lb.onclick=()=>lb.hidden=true;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+})();
+</script>
+</body>
+</html>
